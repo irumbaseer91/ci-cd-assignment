@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  test-and-package:
+  test-build-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -40,7 +40,8 @@ jobs:
       - name: Build application package
         run: |
           mkdir -p dist
-          zip -j dist/calculator-app.zip calculator.py README.md
+          zip -j dist/calculator-app.zip \
+            app.py calculator.py requirements.txt README.md
 
       # 6. Upload release artifact
       - name: Upload application artifact
@@ -49,3 +50,21 @@ jobs:
           name: calculator-release
           path: dist/calculator-app.zip
           retention-days: 7
+
+      # 7. Check deployment conditions
+      - name: Check deployment conditions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "All tests passed. Ready to trigger Render deployment."
+
+      # 8. Trigger Render deployment
+      - name: Trigger Render deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
+            echo "Render deployment triggered."
+          else
+            echo "Render deploy hook not configured. Skipping deployment."
+          fi
