@@ -20,9 +20,10 @@ def test_addition():
         "operation": "add"
     })
 
-    assert b"Result: 8.0" in response.data
-
-
+    assert response.status_code == 200
+    assert b"Calculation result" in response.data
+    assert b"8.0" in response.data
+    
 def test_division_by_zero():
     client = app.test_client()
 
@@ -33,3 +34,25 @@ def test_division_by_zero():
     })
 
     assert b"Invalid input or division by zero" in response.data
+
+
+def test_square():
+    client = app.test_client()
+
+    response = client.post("/", data={
+        "a": "5",
+        "operation": "square"
+    })
+
+    assert b"25.0" in response.data
+
+
+def test_square_root():
+    client = app.test_client()
+
+    response = client.post("/", data={
+        "a": "25",
+        "operation": "square_root"
+    })
+
+    assert b"5.0" in response.data

@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="calculator-container">
+
+        <header class="calculator-header">
+            <div class="calculator-icon">±</div>
+            <h1>Calculator</h1>
+            <p>A simple calculator powered by Python and Flask</p>
+        </header>
+
+        <form method="POST" class="calculator-form">
+
+            <div class="form-group">
+                <label for="a">First number</label>
+                <input
+                    type="number"
+                    step="any"
+                    id="a"
+                    name="a"
+                    placeholder="Enter a number"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="operation">Select operation</label>
+
+                <select id="operation" name="operation">
+                    <option value="add"
+                        {% if selected_operation == 'add' %}selected{% endif %}>
+                        Addition (+)
+                    </option>
+
+                    <option value="subtract"
+                        {% if selected_operation == 'subtract' %}selected{% endif %}>
+                        Subtraction (−)
+                    </option>
+
+                    <option value="multiply"
+                        {% if selected_operation == 'multiply' %}selected{% endif %}>
+                        Multiplication (×)
+                    </option>
+
+                    <option value="divide"
+                        {% if selected_operation == 'divide' %}selected{% endif %}>
+                        Division (÷)
+                    </option>
+
+                    <option value="square"
+                        {% if selected_operation == 'square' %}selected{% endif %}>
+                        Square (x²)
+                    </option>
+
+                    <option value="square_root"
+                        {% if selected_operation == 'square_root' %}selected{% endif %}>
+                        Square Root (√x)
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group" id="second-number-group">
+                <label for="b">Second number</label>
+                <input
+                    type="number"
+                    step="any"
+                    id="b"
+                    name="b"
+                    placeholder="Enter another number"
+                >
+            </div>
+
+            <button type="submit" class="calculate-button">
+                Calculate <span>→</span>
+            </button>
+
+        </form>
+
+        {% if result is not none %}
+            <section class="result-box">
+                <p>Calculation result</p>
+                <h2>{{ result }}</h2>
+            </section>
+        {% endif %}
+
+        {% if error %}
+            <section class="error-box">
+                {{ error }}
+            </section>
+        {% endif %}
+
+        <footer>
+            Built with Python, Flask and CSS
+        </footer>
+
+    </main>
+
+    <script>
+        const operation = document.getElementById("operation");
+        const secondNumberGroup =
+            document.getElementById("second-number-group");
+        const secondNumber = document.getElementById("b");
+
+        function updateCalculatorFields() {
+            const unaryOperations = ["square", "square_root"];
+            const isUnary = unaryOperations.includes(operation.value);
+
+            secondNumberGroup.style.display = isUnary ? "none" : "block";
+            secondNumber.required = !isUnary;
+        }
+
+        operation.addEventListener("change", updateCalculatorFields);
+
+        updateCalculatorFields();
+    </script>
+
+</body>
+</html>

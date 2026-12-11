@@ -1,17 +1,27 @@
-
 # Python Calculator – CI/CD Project
 
 A Python calculator application with a Flask web interface, automated testing, and a CI/CD pipeline using GitHub Actions and Render.
 
 ## Features
 
+### Calculator Operations
 - Addition
 - Subtraction
 - Multiplication
 - Division
+- Square
+- Square Root
 - Division-by-zero error handling
+- Negative number validation for square root
+
+### Web Application
 - Flask-based web interface
-- Automated unit and application tests
+- Responsive CSS design
+- Dynamic input fields based on the selected operation
+- Display of calculation results and error messages
+
+### CI/CD Automation
+- Automated unit and application testing
 - Continuous Integration with GitHub Actions
 - Application packaging and artifact upload
 - Automated deployment to Render
@@ -22,62 +32,88 @@ A Python calculator application with a Flask web interface, automated testing, a
 - Flask
 - Gunicorn
 - Pytest
+- HTML5 and CSS3
 - Git and GitHub
 - GitHub Actions
 - Render
 
 ## Project Structure
 
-    ci-cd-assignment/
-    │
-    ├── .github/
-    │   └── workflows/
-    │       └── ci.yml
-    │
-    ├── app.py
-    ├── calculator.py
-    ├── test_calculator.py
-    ├── test_app.py
-    ├── requirements.txt
-    ├── .gitignore
-    └── README.md
+```text
+ci-cd-assignment/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── static/
+│   └── style.css
+│
+├── templates/
+│   └── index.html
+│
+├── app.py
+├── calculator.py
+├── test_calculator.py
+├── test_app.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## Run the Application Locally
 
 ### 1. Clone the repository
 
-    git clone url (https://github.com/irumbaseer91/ci-cd-assignment)
-    cd ci-cd-assignment
+```bash
+git clone https://github.com/irumbaseer91/ci-cd-assignment.git
+cd ci-cd-assignment
+```
 
 ### 2. Create a virtual environment
 
-    python -m venv venv
+```bash
+python -m venv venv
+```
 
 ### 3. Activate the virtual environment
 
 Windows PowerShell:
 
-    .\venv\Scripts\Activate.ps1
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
 ### 4. Install dependencies
 
-    pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
+```
 
 ### 5. Start the Flask application
 
-    python app.py
+```powershell
+python app.py
+```
 
 Open your browser and visit:
 
-    http://127.0.0.1:5000
+http://127.0.0.1:5000
 
 ## Run Automated Tests
 
 Run all tests using:
 
-    pytest -v
+```powershell
+python -m pytest -v
+```
 
-The tests cover calculator operations and Flask application functionality.
+The tests cover:
+- Calculator arithmetic operations
+- Square and square root calculations
+- Division-by-zero handling
+- Negative square root validation
+- Flask application routes and functionality
 
 ## CI/CD Pipeline
 
@@ -92,7 +128,7 @@ GitHub Actions automates the following steps whenever code is pushed to the main
 7. Check deployment conditions.
 8. Trigger Render deployment after a successful push to main.
 
-If the automated tests fail, the workflow stops before deployment.
+If automated tests fail, the workflow stops before deployment.
 
 ## Deployment
 
@@ -104,8 +140,8 @@ The Flask application is deployed using Render.
 
 ## Live Application
 
-[ Render application URL ](https://ci-cd-calculator.onrender.com)
+[Python Calculator – Live Application](https://ci-cd-calculator.onrender.com)
 
 ## Purpose
 
-This project demonstrates practical CI/CD concepts, including automated testing, application packaging, artifact management, and continuous deployment.
+This project demonstrates practical CI/CD concepts, including automated testing, application packaging, artifact management, and continuous deployment. It also showcases Python application development using Flask, modular calculator functionality, and automated quality checks through GitHub Actions.
