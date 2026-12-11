@@ -46,7 +46,7 @@ A Python calculator application with a Flask web interface, automated testing, a
 
 ### 1. Clone the repository
 
-    git clone <(https://github.com/irumbaseer91/ci-cd-assignment)>
+    [ git clone ](https://github.com/irumbaseer91/ci-cd-assignment)
     cd ci-cd-assignment
 
 ### 2. Create a virtual environment
