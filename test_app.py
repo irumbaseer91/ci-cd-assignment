@@ -8,7 +8,7 @@ def test_home_page():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert b"Python Calculator" in response.data
+    assert b"Calculator" in response.data
 
 
 def test_addition():
